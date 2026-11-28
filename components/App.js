@@ -1,12 +1,11 @@
 'use client';
 import { useState } from 'react';
-import { ArrowDown, AudioLines, FileText, Image as ImageIcon, ShieldCheck } from 'lucide-react';
+import { ArrowDown, AudioLines, FileText, ShieldCheck } from 'lucide-react';
 import Batch from './Batch';
 import PdfStudio from './PdfStudio';
-import { IMAGE_MODES, MEDIA_MODES } from '@/lib/modes';
+import { MEDIA_MODES } from '@/lib/modes';
 
 const TABS = [
-  { id: 'image', label: 'Immagini', icon: ImageIcon },
   { id: 'pdf', label: 'PDF', icon: FileText },
   { id: 'media', label: 'Audio e video', icon: AudioLines },
 ];
@@ -25,7 +24,7 @@ const Mark = () => (
 );
 
 export default function App() {
-  const [tab, setTab] = useState('image');
+  const [tab, setTab] = useState('pdf');
   return (
     <>
       <header className="top">
@@ -36,8 +35,8 @@ export default function App() {
       <main>
         <section className="hero">
           <div>
-            <h1>Cambia formato e peso a immagini, PDF, audio e video</h1>
-            <p className="lead">Immagini in alta qualità, dodici strumenti per i PDF, audio e video con FFmpeg. I PDF non lasciano mai il browser.</p>
+            <h1>Cambia formato e peso a PDF, audio e video</h1>
+            <p className="lead">Dodici strumenti per i PDF, audio e video con FFmpeg. I PDF non lasciano mai il browser.</p>
             <a className="btn primary" href="#strumenti"><ArrowDown size={18} /> Scegli un file</a>
           </div>
           <div className="cut-card" aria-label="Esempio di risultato">
@@ -60,13 +59,12 @@ export default function App() {
             ))}
           </nav>
 
-          {tab === 'image' && <Batch key="image" modes={IMAGE_MODES} endpoint="/api/image" />}
           {tab === 'pdf' && <PdfStudio />}
           {tab === 'media' && <Batch key="media" modes={MEDIA_MODES} endpoint="/api/media" />}
         </div>
       </main>
 
-      <footer>Immagini e media passano dal server locale (sharp, FFmpeg). I PDF restano nel browser.</footer>
+      <footer>Audio e video passano dal server (FFmpeg). I PDF restano nel browser.</footer>
     </>
   );
 }
